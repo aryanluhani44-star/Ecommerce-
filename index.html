@@ -1,0 +1,1676 @@
+<!DOCTYPEhtml>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dudemart - Your One-Stop Shop</title>
+<style>
+:root{
+  --bg:#ffffff;--bg2:#f6f7fb;--text:#1a1a2e;--muted:#6b7280;
+  --primary:#6366f1;--primary2:#4f46e5;--accent:#ec4899;
+  --card:#ffffff;--border:#e5e7eb;--success:#10b981;--danger:#ef4444;--warn:#f59e0b;
+  --shadow:0 4px 20px rgba(0,0,0,.06);
+}
+[data-theme="dark"]{
+  --bg:#0f172a;--bg2:#1e293b;--text:#f1f5f9;--muted:#94a3b8;
+  --card:#1e293b;--border:#334155;--shadow:0 4px 20px rgba(0,0,0,.3);
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+body{background:var(--bg);color:var(--text);transition:.3s;min-height:100vh}
+a{color:inherit;text-decoration:none;cursor:pointer}
+img{max-width:100%;display:block}
+button{cursor:pointer;border:none;font-family:inherit}
+.container{max-width:1280px;margin:0 auto;padding:0 16px}
+
+header{background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;box-shadow:var(--shadow)}
+.nav{display:flex;align-items:center;gap:14px;padding:12px 0;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:800;background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer;white-space:nowrap}
+.search-bar{flex:1;min-width:180px;position:relative;order:3;flex-basis:100%}
+.search-bar input{width:100%;padding:10px 42px 10px 16px;border:1px solid var(--border);border-radius:25px;background:var(--bg2);color:var(--text);outline:none;font-size:14px}
+.search-bar button{position:absolute;right:4px;top:4px;background:var(--primary);color:#fff;width:34px;height:34px;border-radius:50%}
+.nav-links{display:flex;gap:10px;align-items:center;margin-left:auto}
+.nav-links a,.nav-links button{background:none;color:var(--text);font-size:14px;display:flex;align-items:center;gap:5px;position:relative}
+.icon-btn{width:40px;height:40px;border-radius:50%;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:16px;position:relative;flex-shrink:0}
+.badge{position:absolute;top:-4px;right:-4px;background:var(--accent);color:#fff;font-size:10px;min-width:18px;height:18px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 4px;font-weight:700}
+.theme-toggle{cursor:pointer;font-size:18px}
+.hamburger{display:none;background:none;font-size:24px;color:var(--text)}
+.admin-btn{background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff!important;padding:8px 14px;border-radius:20px;font-size:13px;font-weight:600;white-space:nowrap}
+.admin-btn:hover{opacity:.9}
+
+@media(min-width:768px){
+  .search-bar{order:2;flex-basis:auto}
+  .hamburger{display:none!important}
+}
+@media(max-width:767px){
+  .hamburger{display:block}
+  .nav-links{display:none}
+  .nav-links.mobile-show{display:flex;position:fixed;top:60px;right:0;background:var(--card);flex-direction:column;padding:16px;border-left:1px solid var(--border);border-bottom:1px solid var(--border);box-shadow:var(--shadow);gap:14px;z-index:99;max-height:calc(100vh - 60px);overflow-y:auto}
+}
+
+.hero{position:relative;height:420px;overflow:hidden;border-radius:16px;margin:20px 0}
+.slides-container{position:relative;width:100%;height:100%}
+.slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;text-align:center;opacity:0;transition:opacity 1s ease-in-out;padding:20px;pointer-events:none}
+.slide.active{opacity:1;pointer-events:auto}
+.slide h1{font-size:44px;margin-bottom:10px;line-height:1.1}
+.slide p{font-size:18px;margin-bottom:20px}
+.slide button{padding:12px 30px;background:#fff;color:var(--primary);border-radius:25px;font-weight:600;font-size:15px}
+.slide-dots{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:5}
+.dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.5);cursor:pointer;transition:.3s}
+.dot.active{background:#fff;width:30px;border-radius:5px}
+.slide-arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.3);color:#fff;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;z-index:5;backdrop-filter:blur(10px);transition:.3s}
+.slide-arrow:hover{background:rgba(255,255,255,.5)}
+.slide-arrow.prev{left:16px}
+.slide-arrow.next{right:16px}
+@media(max-width:600px){
+  .hero{height:320px;margin:12px 0}
+  .slide h1{font-size:26px}
+  .slide p{font-size:14px}
+  .slide button{padding:10px 22px;font-size:13px}
+  .slide-arrow{width:36px;height:36px;font-size:16px}
+}
+
+section{padding:30px 0}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:10px;flex-wrap:wrap}
+.section-title h2{font-size:22px}
+.section-title a{color:var(--primary);font-size:13px;white-space:nowrap}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+@media(max-width:500px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:.3s;cursor:pointer;position:relative}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.card-img{height:200px;background:var(--bg2);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.card:hover .card-img img{transform:scale(1.05)}
+.card-img .img-fallback{font-size:60px}
+@media(max-width:500px){.card-img{height:160px}}
+.card-body{padding:12px}
+.card-cat{font-size:11px;color:var(--muted);text-transform:uppercase}
+.card-name{font-weight:600;margin:4px 0;font-size:14px;min-height:38px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-price{display:flex;gap:6px;align-items:center;margin:6px 0;flex-wrap:wrap}
+.price{font-weight:700;color:var(--primary);font-size:16px}
+.old-price{text-decoration:line-through;color:var(--muted);font-size:12px}
+.rating{color:var(--warn);font-size:12px}
+.stock{font-size:10px;padding:2px 8px;border-radius:10px;display:inline-block;margin:4px 0}
+.stock.in{background:#d1fae5;color:#065f46}
+.stock.out{background:#fee2e2;color:#991b1b}
+[data-theme="dark"] .stock.in{background:#064e3b;color:#6ee7b7}
+[data-theme="dark"] .stock.out{background:#7f1d1d;color:#fca5a5}
+.card-actions{display:flex;gap:6px;margin-top:8px}
+.btn{padding:8px 14px;border-radius:8px;font-size:13px;font-weight:600;transition:.2s;display:inline-flex;align-items:center;gap:5px;justify-content:center;white-space:nowrap}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary2)}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--text)}
+.btn-outline:hover{background:var(--bg2)}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-success{background:var(--success);color:#fff}
+.btn-warn{background:var(--warn);color:#fff}
+.btn-sm{padding:6px 10px;font-size:12px}
+.btn-block{width:100%}
+.wish-btn{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;font-size:14px;z-index:2}
+.wish-btn.active{color:var(--accent)}
+.quick-view{position:absolute;bottom:8px;left:8px;right:8px;background:rgba(0,0,0,.8);color:#fff;padding:8px;border-radius:8px;text-align:center;font-size:12px;opacity:0;transition:.3s}
+.card:hover .quick-view{opacity:1}
+@media(max-width:600px){.quick-view{display:none}}
+
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}
+@media(max-width:500px){.cat-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
+.cat-card{background:var(--card);border:1px solid var(--border);padding:20px 10px;border-radius:14px;text-align:center;cursor:pointer;transition:.3s}
+.cat-card:hover{transform:translateY(-4px);border-color:var(--primary)}
+.cat-icon{font-size:36px;margin-bottom:6px}
+.cat-name{font-weight:600;font-size:13px}
+@media(max-width:500px){.cat-icon{font-size:28px}.cat-name{font-size:11px}.cat-card{padding:14px 6px}}
+
+.review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.review{background:var(--card);padding:18px;border-radius:14px;border:1px solid var(--border)}
+.review-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+
+.newsletter{background:linear-gradient(135deg,var(--primary),var(--accent));padding:40px 20px;border-radius:16px;text-align:center;color:#fff}
+.newsletter h2{margin-bottom:10px;font-size:24px}
+.newsletter form{max-width:500px;margin:20px auto 0;display:flex;gap:10px;flex-wrap:wrap}
+.newsletter input{flex:1;min-width:180px;padding:12px 18px;border-radius:25px;border:none;outline:none}
+
+footer{background:var(--card);border-top:1px solid var(--border);padding:40px 0 20px;margin-top:40px}
+.foot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200p1!x,1fr));gap:30px;margin-bottom:30px}
+.foot-grid h4{margin-bottom:12px}
+.foot-grid a{display:block;padding:4px 0;color:var(--muted);font-size:14px}
+.socials{display:flex;gap:10px;margin-top:10px}
+.socials a{width:36px;height:36px;border-radius:50%;background:var(--bg2);display:flex;align-items:center;justify-content:center}
+.copyright{text-align:center;padding-top:20px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:1000;padding:16px}
+.modal.active{display:flex}
+.modal-box{background:var(--card);border-radius:16px;max-width:520px;width:100%;max-height:90vh;overflow-y:auto;padding:22px;position:relative}
+.modal-close{position:absolute;top:12px;right:12px;background:var(--bg2);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--text);font-size:16px;z-index:2}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;margin-bottom:6px;font-size:13px;font-weight:600}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);outline:none;font-family:inherit;font-size:14px}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--primary)}
+.login-hint{background:linear-gradient(135deg,#fef3c7,#fde68a);padding:12px;border-radius:8px;font-size:13px;margin-bottom:14px;border-left:4px solid var(--warn);color:#78350f}
+[data-theme="dark"] .login-hint{background:linear-gradient(135deg,#451a03,#78350f);color:#fde68a}
+.login-hint code{background:rgba(0,0,0,.1);padding:2px 8px;border-radius:4px;font-weight:700;font-family:monospace;font-size:14px}
+.error-msg{background:#fee2e2;color:#991b1b;padding:10px;border-radius:8px;font-size:13px;margin-bottom:10px;border-left:4px solid var(--danger);display:none}
+.error-msg.show{display:block}
+[data-theme="dark"] .error-msg{background:#7f1d1d;color:#fca5a5}
+
+.img-preview{width:100%;height:150px;border:2px dashed var(--border);border-radius:8px;margin-top:8px;background:var(--bg2);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.img-preview img{width:100%;height:100%;object-fit:cover}
+.img-preview .no-img{color:var(--muted);font-size:13px}
+
+.pd-wrap{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+@media(max-width:768px){.pd-wrap{grid-template-columns:1fr;gap:20px}}
+.pd-gallery .main-img{height:450px;background:var(--bg2);border-radius:14px;overflow:hidden;margin-bottom:10px;cursor:zoom-in;display:flex;align-items:center;justify-content:center}
+.pd-gallery .main-img img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.pd-gallery .main-img.zoomed img{transform:scale(1.5)}
+@media(max-width:600px){.pd-gallery .main-img{height:320px}}
+.pd-thumbs{display:flex;gap:8px;overflow-x:auto}
+.pd-thumbs div{width:70px;height:70px;border-radius:8px;background:var(--bg2);cursor:pointer;border:2px solid transparent;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.pd-thumbs div img{width:100%;height:100%;object-fit:cover}
+.pd-thumbs div.active{border-color:var(--primary)}
+.pd-info h1{margin-bottom:8px;font-size:24px}
+@media(max-width:600px){.pd-info h1{font-size:20px}}
+.pd-info .price{font-size:26px}
+.options{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
+.opt-btn{padding:8px 14px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);cursor:pointer;font-size:13px}
+.opt-btn.active{border-color:var(--primary);background:var(--primary);color:#fff}
+.qty{display:flex;align-items:center;gap:10px;margin:14px 0}
+.qty button{width:36px;height:36px;border-radius:8px;background:var(--bg2);color:var(--text);font-size:18px}
+.qty input{width:60px;text-align:center;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text)}
+.share-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.share-row a{padding:6px 12px;background:var(--bg2);border-radius:8px;font-size:12px}
+
+.drawer{position:fixed;top:0;right:-420px;width:400px;max-width:100%;height:100vh;background:var(--card);box-shadow:-4px 0 20px rgba(0,0,0,.15);transition:.3s;z-index:200;display:flex;flex-direction:column}
+.drawer.active{right:0}
+.drawer-head{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.drawer-body{flex:1;overflow-y:auto;padding:16px 20px}
+.drawer-foot{padding:16px 20px;border-top:1px solid var(--border)}
+.cart-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.cart-item-img{width:70px;height:70px;background:var(--bg2);border-radius:8px;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.cart-item-img img{width:100%;height:100%;object-fit:cover}
+.cart-item-info{flex:1;min-width:0}
+.cart-item-info h4{font-size:14px;margin-bottom:4px;word-break:break-word}
+.cart-item-info .meta{font-size:12px;color:var(--muted)}
+.cart-item-info .price{font-size:14px}
+
+.admin-wrap{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 70px)}
+@media(max-width:900px){.admin-wrap{grid-template-columns:1fr}}
+.admin-side{background:var(--card);border-right:1px solid var(--border);padding:20px}
+@media(max-width:900px){.admin-side{position:fixed;top:0;left:-280px;width:260px;height:100vh;z-index:300;transition:.3s;overflow-y:auto;padding-top:60px}}
+@media(max-width:900px){.admin-side.active{left:0}}
+.admin-side h3{margin-bottom:20px}
+.admin-menu a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;margin-bottom:4px;cursor:pointer;color:var(--text);font-size:14px}
+.admin-menu a.active,.admin-menu a:hover{background:var(--primary);color:#fff}
+.admin-main{padding:20px;overflow-x:auto}
+.admin-toggle{display:none;position:fixed;bottom:20px;right:20px;width:56px;height:56px;border-radius:50%;background:var(--primary);color:#fff;font-size:24px;z-index:250;box-shadow:var(--shadow);align-items:center;justify-content:center}
+@media(max-width:900px){.admin-toggle{display:flex}}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:20px}
+.stat{background:var(--card);padding:16px;border-radius:12px;border:1px solid var(--border)}
+.stat h4{font-size:12px;color:var(--muted);margin-bottom:6px}
+.stat .val{font-size:22px;font-weight:700;color:var(--primary)}
+.stat .ico{font-size:24px;float:right}
+.table-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--border);background:var(--card)}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border);font-size:13px;white-space:nowrap}
+th{background:var(--bg2);font-weight:600;position:sticky;top:0}
+.status{padding:4px 10px;border-radius:12px;font-size:11px;font-weight:600;display:inline-block}
+.status.pending{background:#fef3c7;color:#92400e}
+.status.processing{background:#dbeafe;color:#1e40af}
+.status.shipped{background:#e0e7ff;color:#3730a3}
+.status.delivered{background:#d1fae5;color:#065f46}
+.status.cancelled{background:#fee2e2;color:#991b1b}
+[data-theme="dark"] .status.pending{background:#78350f;color:#fcd34d}
+[data-theme="dark"] .status.processing{background:#1e3a8a;color:#93c5fd}
+[data-theme="dark"] .status.shipped{background:#312e81;color:#a5b4fc}
+[data-theme="dark"] .status.delivered{background:#064e3b;color:#6ee7b7}
+[data-theme="dark"] .status.cancelled{background:#7f1d1d;color:#fca5a5}
+
+.admin-product-img{width:50px;height:50px;border-radius:8px;object-fit:cover;background:var(--bg2)}
+.chart{background:var(--card);padding:18px;border-radius:12px;border:1px solid var(--border);margin-bottom:18px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:180px;padding:10px 0}
+.bar{flex:1;background:linear-gradient(180deg,var(--primary),var(--accent));border-radius:6px 6px 0 0;position:relative;min-height:4px;transition:.3s}
+.bar:hover{opacity:.8}
+.bar span{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:600;white-space:nowrap}
+.bar-labels{display:flex;gap:6px;margin-top:8px}
+.bar-labels div{flex:1;text-align:center;font-size:10px;color:var(--muted)}
+
+.notif-panel{position:fixed;top:70px;right:16px;width:320px;max-width:calc(100vw - 32px);max-height:400px;background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);z-index:150;display:none;overflow-y:auto}
+.notif-panel.active{display:block}
+.notif-panel h4{padding:14px;border-bottom:1px solid var(--border)}
+.notif-item{padding:12px 14px;border-bottom:1px solid var(--border);font-size:13px}
+.notif-item:last-child{border:none}
+.notif-item .t{font-size:11px;color:var(--muted);margin-top:4px}
+
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:12px 20px;border-radius:8px;z-index:2000;animation:slideIn .3s;box-shadow:var(--shadow);font-size:14px;max-width:90vw;text-align:center}
+@keyframes slideIn{from{transform:translate(-50%,100%);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+
+.shop-wrap{display:grid;grid-template-columns:240px 1fr;gap:20px}
+@media(max-width:768px){.shop-wrap{grid-template-columns:1fr}}
+.filters{background:var(--card);padding:18px;border-radius:12px;border:1px solid var(--border);height:fit-content}
+@media(max-width:768px){
+  .filters{position:fixed;top:0;left:-300px;width:280px;height:100vh;z-index:300;transition:.3s;overflow-y:auto;border-radius:0;border-right:1px solid var(--border);padding-top:60px}
+  .filters.active{left:0}
+}
+.filters h4{margin-bottom:10px;font-size:14px}
+.filter-group{margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.filter-group label{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:13px;cursor:pointer}
+.filter-toggle{display:none;margin-bottom:12px}
+@media(max-width:768px){.filter-toggle{display:inline-flex}}
+
+.checkout-wrap{display:grid;grid-template-columns:2fr 1fr;gap:20px}
+@media(max-width:768px){.checkout-wrap{grid-template-columns:1fr}}
+
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<header id="mainHeader">
+  <div class="container nav">
+    <button class="hamburger" onclick="toggleMobileMenu()">☰</button>
+    <div class="logo" onclick="navigate('home')">🛍 Dudemart</div>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search products..." oninput="liveSearch(this.value)">
+      <button onclick="doSearch()">🔍</button>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a onclick="navigate('home');closeMobile()">🏠 Home</a>
+      <a onclick="navigate('shop');closeMobile()">🛒 Shop</a>
+      <a onclick="navigate('categories');closeMobile()">📂 Categories</a>
+      <a class="icon-btn" onclick="toggleNotif()" title="Notifications">🔔<span class="badge" id="notifBadge">0</span></a>
+      <a class="icon-btn" onclick="toggleWishlist()" title="Wishlist">❤️<span class="badge" id="wishBadge">0</span></a>
+      <a class="icon-btn" onclick="toggleCart()" title="Cart">🛒Cart<span class="badge" id="cartBadge">0</span></a>
+      <a class="icon-btn" onclick="openUserMenu()" title="Account" id="userBtn">👤 Account</a>
+      <a class="admin-btn" onclick="openAdminLogin()" title="Admin Login">🔐 Admin</a>
+      <span class="theme-toggle" onclick="toggleTheme()" title="Theme">🌓</span>
+    </div>
+  </div>
+</header>
+
+<div class="notif-panel" id="notifPanel">
+  <h4>🔔 Notifications</h4>
+  <div id="notifList"></div>
+</div>
+
+<main id="app"></main>
+
+<div class="drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <h3>🛒 Your Cart</h3>
+    <button class="modal-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</div>
+
+<div class="drawer" id="wishDrawer">
+  <div class="drawer-head">
+    <h3>❤️ Wishlist</h3>
+    <button class="modal-close" onclick="toggleWishlist()">✕</button>
+  </div>
+  <div class="drawer-body" id="wishBody"></div>
+</div>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box" id="modalBox"></div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h4>🛍 Dudemart</h4>
+        <p style="color:var(--muted);font-size:14px">Your one-stop shop for everything trendy.</p>
+        <div class="socials"><a>📘</a><a>📷</a><a>🐦</a><a>📺</a></div>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <a onclick="navigate('shop')">All Products</a>
+        <a onclick="navigate('categories')">Categories</a>
+        <a onclick="filterBy('new')">New Arrivals</a>
+        <a onclick="filterBy('best')">Best Sellers</a>
+      </div>
+      <div>
+        <h4>Account</h4>
+        <a onclick="openAuth('login')">Login</a>
+        <a onclick="openAuth('register')">Register</a>
+        <a onclick="openUserMenu()">My Profile</a>
+        <a onclick="openUserMenu()">Orders</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p style="color:var(--muted);font-size:14px">📧 support@dudemart.com<br>📞 +91 98765 43210<br>📍 Mumbai, India</p>
+      </div>
+    </div>
+    <div class="copyright">© 2026 Dudemart. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+/* ============ IMAGE HELPER ============ */
+// 🔥 Image URL helper - handles both URLs and emojis (fallback)
+function isImageUrl(str){
+  if(!str) return false;
+  return str.startsWith('http://') || str.startsWith('https://') || str.startsWith('/') || str.startsWith('data:');
+}
+
+function renderImg(src, alt='', cls=''){
+  if(isImageUrl(src)){
+    return `<img src="${src}" alt="${alt}" class="${cls}" onerror="this.style.display='none';this.parentElement.innerHTML+='<span class=\\'img-fallback\\'>📦</span>'">`;
+  }
+  // Fallback to emoji if not URL
+  return `<span class="img-fallback">${src || '📦'}</span>`;
+}
+
+/* ============ DEFAULT DATA WITH IMAGE URLs ============ */
+const defaultCats = [
+  {id:1,name:'T-Shirts',icon:'👕'},
+  {id:2,name:'Hoodies',icon:'🧥'},
+  {id:3,name:'Mugs',icon:'☕'},
+  {id:4,name:'Devices',icon:'📱'},
+  {id:5,name:'Gaming',icon:'🎮'},
+  {id:6,name:'Gifts',icon:'🎁'},
+  {id:7,name:'Accessories',icon:'📚'}
+];
+
+// 🔥 Using picsum.photos URLs for product images
+const defaultProducts = [
+  {id:1,name:'Classic White Tee',cat:'T-Shirts',price:599,old:899,rating:4.5,stock:25,sku:'TS001',brand:'DudeCo',desc:'Premium cotton t-shirt with soft feel and perfect fit for daily wear.',sizes:['S','M','L','XL'],colors:['White','Black','Navy'],img:'https://picsum.photos/seed/tshirt1/600/600',imgs:['https://picsum.photos/seed/tshirt1/600/600','https://picsum.photos/seed/tshirt2/600/600','https://picsum.photos/seed/tshirt3/600/600','https://picsum.photos/seed/tshirt4/600/600','https://picsum.photos/seed/tshirt5/600/600'],featured:true,trending:true,new:true,best:true},
+  {id:2,name:'Oversized Black Hoodie',cat:'Hoodies',price:1499,old:1999,rating:4.8,stock:15,sku:'HD001',brand:'DudeCo',desc:'Warm and cozy oversized hoodie with kangaroo pocket.',sizes:['M','L','XL','XXL'],colors:['Black','Grey','Maroon'],img:'https://picsum.photos/seed/hoodie1/600/600',imgs:['https://picsum.photos/seed/hoodie1/600/600','https://picsum.photos/seed/hoodie2/600/600','https://picsum.photos/seed/hoodie3/600/600','https://picsum.photos/seed/hoodie4/600/600','https://picsum.photos/seed/hoodie5/600/600'],featured:true,trending:true,new:false,best:true},
+  {id:3,name:'Ceramic Coffee Mug',cat:'Mugs',price:299,old:499,rating:4.3,stock:50,sku:'MG001',brand:'MugLife',desc:'350ml ceramic mug, microwave safe, perfect for your morning coffee.',sizes:['Standard'],colors:['White','Black','Blue'],img:'https://picsum.photos/seed/mug1/600/600',imgs:['https://picsum.photos/seed/mug1/600/600','https://picsum.photos/seed/mug2/600/600','https://picsum.photos/seed/mug3/600/600','https://picsum.photos/seed/mug4/600/600','https://picsum.photos/seed/mug5/600/600'],featured:false,trending:true,new:true,best:false},
+  {id:4,name:'Wireless Earbuds Pro',cat:'Devices',price:2499,old:3999,rating:4.6,stock:8,sku:'DV001',brand:'SoundX',desc:'True wireless earbuds with active noise cancellation and 30hr battery.',sizes:['Standard'],colors:['Black','White'],img:'https://picsum.photos/seed/earbuds1/600/600',imgs:['https://picsum.photos/seed/earbuds1/600/600','https://picsum.photos/seed/earbuds2/600/600','https://picsum.photos/seed/earbuds3/600/600','https://picsum.photos/seed/earbuds4/600/600','https://picsum.photos/seed/earbuds5/600/600'],featured:true,trending:false,new:true,best:true},
+  {id:5,name:'Gaming Mouse RGB',cat:'Gaming',price:1299,old:1799,rating:4.7,stock:20,sku:'GM001',brand:'GameGear',desc:'High precision gaming mouse with customizable RGB lighting.',sizes:['Standard'],colors:['Black'],img:'https://picsum.photos/seed/mouse1/600/600',imgs:['https://picsum.photos/seed/mouse1/600/600','https://picsum.photos/seed/mouse2/600/600','https://picsum.photos/seed/mouse3/600/600','https://picsum.photos/seed/mouse4/600/600','https://picsum.photos/seed/mouse5/600/600'],featured:false,trending:true,new:false,best:true},
+  {id:6,name:'Personalized Gift Box',cat:'Gifts',price:799,old:999,rating:4.4,stock:30,sku:'GF001',brand:'GiftHub',desc:'Customizable gift box with chocolates, card and decorative items.',sizes:['Small','Medium','Large'],colors:['Red','Blue','Pink'],img:'https://picsum.photos/seed/gift1/600/600',imgs:['https://picsum.photos/seed/gift1/600/600','https://picsum.photos/seed/gift2/600/600','https://picsum.photos/seed/gift3/600/600','https://picsum.photos/seed/gift4/600/600','https://picsum.photos/seed/gift5/600/600'],featured:true,trending:false,new:true,best:false},
+  {id:7,name:'Leather Wallet',cat:'Accessories',price:899,old:1299,rating:4.5,stock:18,sku:'AC001',brand:'LeathPro',desc:'Genuine leather bifold wallet with RFID protection.',sizes:['Standard'],colors:['Brown','Black'],img:'https://picsum.photos/seed/wallet1/600/600',imgs:['https://picsum.photos/seed/wallet1/600/600','https://picsum.photos/seed/wallet2/600/600','https://picsum.photos/seed/wallet3/600/600','https://picsum.photos/seed/wallet4/600/600','https://picsum.photos/seed/wallet5/600/600'],featured:false,trending:true,new:false,best:false},
+  {id:8,name:'Graphic Print Tee',cat:'T-Shirts',price:699,old:999,rating:4.2,stock:35,sku:'TS002',brand:'DudeCo',desc:'Trendy graphic print t-shirt with unique artwork.',sizes:['S','M','L','XL'],colors:['White','Black'],img:'https://picsum.photos/seed/grafixtee1/600/600',imgs:['https://picsum.photos/seed/grafixtee1/600/600','https://picsum.photos/seed/grafixtee2/600/600','https://picsum.photos/seed/grafixtee3/600/600','https://picsum.photos/seed/grafixtee4/600/600','https://picsum.photos/seed/grafixtee5/600/600'],featured:false,trending:false,new:true,best:false},
+  {id:9,name:'Zip-Up Hoodie',cat:'Hoodies',price:1699,old:2199,rating:4.6,stock:12,sku:'HD002',brand:'DudeCo',desc:'Full-zip hoodie with side pockets and drawstring hood.',sizes:['M','L','XL'],colors:['Grey','Navy','Black'],img:'https://picsum.photos/seed/ziphood1/600/600',imgs:['https://picsum.photos/seed/ziphood1/600/600','https://picsum.photos/seed/ziphood2/600/600','https://picsum.photos/seed/ziphood3/600/600','https://picsum.photos/seed/ziphood4/600/600','https://picsum.photos/seed/ziphood5/600/600'],featured:true,trending:false,new:false,best:true},
+  {id:10,name:'Smart Watch',cat:'Devices',price:3499,old:4999,rating:4.7,stock:5,sku:'DV002',brand:'TechFit',desc:'Fitness smartwatch with heart rate monitor and GPS.',sizes:['Standard'],colors:['Black','Silver'],img:'https://picsum.photos/seed/watch1/600/600',imgs:['https://picsum.photos/seed/watch1/600/600','https://picsum.photos/seed/watch2/600/600','https://picsum.photos/seed/watch3/600/600','https://picsum.photos/seed/watch4/600/600','https://picsum.photos/seed/watch5/600/600'],featured:true,trending:true,new:true,best:true},
+  {id:11,name:'Mechanical Keyboard',cat:'Gaming',price:3999,old:5499,rating:4.8,stock:10,sku:'GM002',brand:'GameGear',desc:'RGB mechanical keyboard with hot-swappable switches.',sizes:['Standard'],colors:['Black','White'],img:'https://picsum.photos/seed/keyboard1/600/600',imgs:['https://picsum.photos/seed/keyboard1/600/600','https://picsum.photos/seed/keyboard2/600/600','https://picsum.photos/seed/keyboard3/600/600','https://picsum.photos/seed/keyboard4/600/600','https://picsum.photos/seed/keyboard5/600/600'],featured:true,trending:true,new:false,best:true},
+  {id:12,name:'Scented Candle Set',cat:'Gifts',price:599,old:799,rating:4.3,stock:40,sku:'GF002',brand:'AromaCo',desc:'Set of 3 scented candles with natural wax.',sizes:['Set of 3'],colors:['Mixed'],img:'https://picsum.photos/seed/candle1/600/600',imgs:['https://picsum.photos/seed/candle1/600/600','https://picsum.photos/seed/candle2/600/600','https://picsum.photos/seed/candle3/600/600','https://picsum.photos/seed/candle4/600/600','https://picsum.photos/seed/candle5/600/600'],featured:false,trending:false,new:true,best:false}
+];
+
+const DEFAULT_ADMIN = {
+  id:1,name:'Admin',username:'admin',email:'admin@dudemart.com',phone:'9876543210',
+  password:'admin123',role:'admin',addresses:[],orders:[],blocked:false
+};
+
+function loadUsers(){
+  let users = JSON.parse(localStorage.getItem('dm_users')) || [];
+  const adminExists = users.some(u => u.role === 'admin' && u.username === 'admin');
+  if(!adminExists){
+    users = users.filter(u => !(u.role === 'admin' && u.username === 'admin'));
+    users.unshift({...DEFAULT_ADMIN});
+    localStorage.setItem('dm_users', JSON.stringify(users));
+  }
+  return users;
+}
+
+/* ============ MIGRATE OLD PRODUCTS TO USE URLS ============ */
+function migrateProducts(products){
+  return products.map(p => {
+    // If product has emoji image, convert to URL
+    if(p.img && !isImageUrl(p.img)){
+      const seed = p.name.toLowerCase().replace(/\s+/g,'') + p.id;
+      p.img = `https://picsum.photos/seed/${seed}/600/600`;
+    }
+    // Ensure imgs array exists
+    if(!p.imgs || !Array.isArray(p.imgs) || p.imgs.length === 0){
+      const seed = p.name.toLowerCase().replace(/\s+/g,'') + p.id;
+      p.imgs = [1,2,3,4,5].map(i => `https://picsum.photos/seed/${seed}v${i}/600/600`);
+    }
+    // Migrate any emoji URLs in imgs array
+    p.imgs = p.imgs.map(im => {
+      if(!isImageUrl(im)){
+        const seed = (p.name || 'product').toLowerCase().replace(/\s+/g,'') + p.id;
+        return `https://picsum.photos/seed/${seed}${im}/600/600`;
+      }
+      return im;
+    });
+    return p;
+  });
+}
+
+/* ============ STATE ============ */
+let state = {
+  products: migrateProducts(JSON.parse(localStorage.getItem('dm_products')) || defaultProducts),
+  categories: JSON.parse(localStorage.getItem('dm_categories')) || defaultCats,
+  cart: JSON.parse(localStorage.getItem('dm_cart')) || [],
+  wishlist: JSON.parse(localStorage.getItem('dm_wishlist')) || [],
+  users: loadUsers(),
+  currentUser: JSON.parse(localStorage.getItem('dm_currentUser')) || null,
+  orders: JSON.parse(localStorage.getItem('dm_orders')) || [],
+  reviews: JSON.parse(localStorage.getItem('dm_reviews')) || [
+    {id:1,user:'Rahul S.',rating:5,text:'Amazing quality! Loved the hoodie.',product:'Oversized Black Hoodie',approved:true},
+    {id:2,user:'Priya M.',rating:4,text:'Good product, fast delivery.',product:'Wireless Earbuds Pro',approved:true},
+    {id:3,user:'Amit K.',rating:5,text:'Best gaming mouse I have used!',product:'Gaming Mouse RGB',approved:true}
+  ],
+  settings: JSON.parse(localStorage.getItem('dm_settings')) || {
+    logo:'🛍',name:'Dudemart',email:'support@dudemart.com',phone:'+91 98765 43210',address:'Mumbai, India',
+    fb:'https://facebook.com',ig:'https://instagram.com',tw:'https://twitter.com',tg:'https://telegram.me'
+  },
+  notifications: JSON.parse(localStorage.getItem('dm_notif')) || [],
+  theme: localStorage.getItem('dm_theme') || 'light',
+  currentView:'home',currentProduct:null,adminTab:'dashboard'
+};
+
+// 🔥 Save migrated products
+localStorage.setItem('dm_products', JSON.stringify(state.products));
+
+function save(){
+  localStorage.setItem('dm_products',JSON.stringify(state.products));
+  localStorage.setItem('dm_categories',JSON.stringify(state.categories));
+  localStorage.setItem('dm_cart',JSON.stringify(state.cart));
+  localStorage.setItem('dm_wishlist',JSON.stringify(state.wishlist));
+  localStorage.setItem('dm_users',JSON.stringify(state.users));
+  localStorage.setItem('dm_currentUser',JSON.stringify(state.currentUser));
+  localStorage.setItem('dm_orders',JSON.stringify(state.orders));
+  localStorage.setItem('dm_reviews',JSON.stringify(state.reviews));
+  localStorage.setItem('dm_settings',JSON.stringify(state.settings));
+  localStorage.setItem('dm_notif',JSON.stringify(state.notifications));
+  localStorage.setItem('dm_theme',state.theme);
+}
+
+/* ============ SLIDER ============ */
+let slideIdx = 0, slideTimer = null;
+const SLIDE_INTERVAL = 4000;
+function initSlider(){
+  if(slideTimer){clearInterval(slideTimer);slideTimer=null}
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.dot');
+  if(slides.length === 0) return;
+  slideIdx = 0;
+  slides.forEach((s,i) => s.classList.toggle('active', i === 0));
+  dots.forEach((d,i) => d.classList.toggle('active', i === 0));
+  slideTimer = setInterval(() => {
+    const currentSlides = document.querySelectorAll('.slide');
+    if(currentSlides.length === 0){clearInterval(slideTimer);return}
+    goToSlide((slideIdx + 1) % currentSlides.length);
+  }, SLIDE_INTERVAL);
+}
+function goToSlide(index){
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.dot');
+  if(slides.length === 0) return;
+  slides[slideIdx]?.classList.remove('active');
+  dots[slideIdx]?.classList.remove('active');
+  slideIdx = index;
+  slides[slideIdx]?.classList.add('active');
+  dots[slideIdx]?.classList.add('active');
+}
+function nextSlide(){
+  const slides = document.querySelectorAll('.slide');
+  if(slides.length === 0) return;
+  goToSlide((slideIdx + 1) % slides.length);
+  restartSlider();
+}
+function prevSlide(){
+  const slides = document.querySelectorAll('.slide');
+  if(slides.length === 0) return;
+  goToSlide((slideIdx - 1 + slides.length) % slides.length);
+  restartSlider();
+}
+function restartSlider(){
+  if(slideTimer) clearInterval(slideTimer);
+  slideTimer = setInterval(() => {
+    const slides = document.querySelectorAll('.slide');
+    if(slides.length === 0){clearInterval(slideTimer);return}
+    goToSlide((slideIdx + 1) % slides.length);
+  }, SLIDE_INTERVAL);
+}
+
+/* ============ INIT ============ */
+document.documentElement.setAttribute('data-theme',state.theme);
+updateBadges();
+navigate('home');
+
+function toggleMobileMenu(){document.getElementById('navLinks').classList.toggle('mobile-show')}
+function closeMobile(){document.getElementById('navLinks').classList.remove('mobile-show')}
+
+function navigate(view, data){
+  state.currentView = view;
+  window.scrollTo(0,0);
+  closeMobile();
+  if(view !== 'home' && slideTimer){clearInterval(slideTimer);slideTimer=null}
+  const app = document.getElementById('app');
+  if(view==='home') renderHome(app);
+  else if(view==='shop') renderShop(app, data||{});
+  else if(view==='categories') renderCategories(app);
+  else if(view==='product') renderProduct(app, data);
+  else if(view==='checkout') renderCheckout(app);
+  else if(view==='admin') renderAdmin(app);
+  else if(view==='search') renderShop(app, data||{});
+}
+
+function renderHome(el){
+  const slides = [
+    {bg:'linear-gradient(135deg,#667eea,#764ba2)',title:'Summer Sale 50% OFF',sub:'Grab the best deals on trendy fashion'},
+    {bg:'linear-gradient(135deg,#f093fb,#f5576c)',title:'New Gaming Gear',sub:'Level up with our latest collection'},
+    {bg:'linear-gradient(135deg,#4facfe,#00f2fe)',title:'Free Shipping',sub:'On all orders above ₹999'}
+  ];
+  el.innerHTML = `
+    <div class="container">
+      <div class="hero" id="hero">
+        <div class="slides-container">
+          ${slides.map((s,i)=>`<div class="slide ${i===0?'active':''}" style="background:${s.bg}">
+            <div><h1>${s.title}</h1><p>${s.sub}</p><button onclick="navigate('shop')">Shop Now</button></div>
+          </div>`).join('')}
+        </div>
+        <div class="slide-arrow prev" onclick="prevSlide()">❮</div>
+        <div class="slide-arrow next" onclick="nextSlide()">❯</div>
+        <div class="slide-dots">${slides.map((_,i)=>`<div class="dot ${i===0?'active':''}" onclick="goToSlide(${i});restartSlider()"></div>`).join('')}</div>
+      </div>
+      <section>
+        <div class="section-title"><h2>📂 Shop by Category</h2><a onclick="navigate('categories')">View All →</a></div>
+        <div class="cat-grid">
+          ${state.categories.map(c=>`<div class="cat-card" onclick="navigate('shop',{cat:'${c.name}'})">
+            <div class="cat-icon">${c.icon}</div><div class="cat-name">${c.name}</div>
+          </div>`).join('')}
+        </div>
+      </section>
+      <section>
+        <div class="section-title"><h2>⭐ Featured Products</h2><a onclick="navigate('shop',{filter:'featured'})">View All →</a></div>
+        <div class="grid">${state.products.filter(p=>p.featured).slice(0,8).map(productCard).join('')}</div>
+      </section>
+      <section>
+        <div class="section-title"><h2>🔥 Trending Now</h2><a onclick="navigate('shop',{filter:'trending'})">View All →</a></div>
+        <div class="grid">${state.products.filter(p=>p.trending).slice(0,8).map(productCard).join('')}</div>
+      </section>
+      <section>
+        <div class="section-title"><h2>🆕 New Arrivals</h2><a onclick="navigate('shop',{filter:'new'})">View All →</a></div>
+        <div class="grid">${state.products.filter(p=>p.new).slice(0,8).map(productCard).join('')}</div>
+      </section>
+      <section>
+        <div class="section-title"><h2>🏆 Best Sellers</h2><a onclick="navigate('shop',{filter:'best'})">View All →</a></div>
+        <div class="grid">${state.products.filter(p=>p.best).slice(0,8).map(productCard).join('')}</div>
+      </section>
+      <section>
+        <div class="section-title"><h2>💬 Customer Reviews</h2></div>
+        <div class="review-grid">
+          ${state.reviews.filter(r=>r.approved).slice(0,6).map(r=>`
+            <div class="review">
+              <div class="review-head">
+                <div class="avatar">${r.user[0]}</div>
+                <div><div style="font-weight:600">${r.user}</div><div class="rating">${'⭐'.repeat(r.rating)}</div></div>
+              </div>
+              <p style="color:var(--muted);font-size:14px">"${r.text}"</p>
+              <p style="font-size:12px;color:var(--primary);margin-top:8px">On: ${r.product}</p>
+            </div>`).join('')}
+        </div>
+      </section>
+      <section>
+        <div class="newsletter">
+          <h2>📧 Subscribe to Newsletter</h2>
+          <p>Get exclusive offers and updates straight to your inbox!</p>
+          <form onsubmit="subscribe(event)">
+            <input type="email" placeholder="Enter your email" required>
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </form>
+        </div>
+      </section>
+    </div>
+  `;
+  setTimeout(() => initSlider(), 100);
+}
+
+function productCard(p){
+  const inWish = state.wishlist.includes(p.id);
+  const imgHtml = isImageUrl(p.img) 
+    ? `<img src="${p.img}" alt="${p.name}" onerror="this.style.display='none';this.parentElement.innerHTML+='<span class=\\'img-fallback\\'>📦</span>'">`
+    : `<span class="img-fallback">${p.img || '📦'}</span>`;
+  return `<div class="card" onclick="navigate('product',${p.id})">
+    <button class="wish-btn ${inWish?'active':''}" onclick="event.stopPropagation();toggleWish(${p.id})">❤️</button>
+    <div class="card-img">${imgHtml}</div>
+    <div class="quick-view">👁 Quick View</div>
+    <div class="card-body">
+      <div class="card-cat">${p.cat}</div>
+      <div class="card-name">${p.name}</div>
+      <div class="rating">${'⭐'.repeat(Math.round(p.rating))} <span style="color:var(--muted)">(${p.rating})</span></div>
+      <div class="card-price">
+        <span class="price">₹${p.price}</span>
+        ${p.old?`<span class="old-price">₹${p.old}</span>`:''}
+      </div>
+      <span class="stock ${p.stock>0?'in':'out'}">${p.stock>0?`In Stock (${p.stock})`:'Out of Stock'}</span>
+      <div class="card-actions">
+        <button class="btn btn-primary btn-sm" style="flex:1" onclick="event.stopPropagation();addToCart(${p.id})">🛒 Add</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderCategories(el){
+  el.innerHTML = `<div class="container">
+    <section>
+      <div class="section-title"><h2>📂 All Categories</h2></div>
+      <div class="cat-grid">
+        ${state.categories.map(c=>{
+          const count = state.products.filter(p=>p.cat===c.name).length;
+          return `<div class="cat-card" onclick="navigate('shop',{cat:'${c.name}'})">
+            <div class="cat-icon">${c.icon}</div>
+            <div class="cat-name">${c.name}</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:4px">${count} products</div>
+          </div>`;
+        }).join('')}
+      </div>
+    </section>
+  </div>`;
+}
+
+function renderShop(el, data={}){
+  let filtered = [...state.products];
+  if(data.cat) filtered = filtered.filter(p=>p.cat===data.cat);
+  if(data.filter==='featured') filtered = filtered.filter(p=>p.featured);
+  if(data.filter==='trending') filtered = filtered.filter(p=>p.trending);
+  if(data.filter==='new') filtered = filtered.filter(p=>p.new);
+  if(data.filter==='best') filtered = filtered.filter(p=>p.best);
+  if(data.search) filtered = filtered.filter(p=>p.name.toLowerCase().includes(data.search.toLowerCase()));
+  window._shopFilter = data;
+  const title = data.cat || (data.filter?data.filter.charAt(0).toUpperCase()+data.filter.slice(1):'All Products');
+  const searchTxt = data.search?` - "${data.search}"`:'';
+  el.innerHTML = `<div class="container">
+    <section>
+      <div class="section-title">
+        <h2>${title}${searchTxt}</h2>
+        <span style="color:var(--muted)">${filtered.length} products</span>
+      </div>
+      <button class="btn btn-outline filter-toggle" onclick="toggleFilters()">🔍 Filters</button>
+      <div class="shop-wrap">
+        <div class="filters" id="filtersPanel">
+          <h4>🔍 Filters</h4>
+          <div class="filter-group">
+            <h4>Category</h4>
+            ${state.categories.map(c=>`<label><input type="checkbox" class="fcat" value="${c.name}" onchange="applyFilters()" ${data.cat===c.name?'checked':''}> ${c.icon} ${c.name}</label>`).join('')}
+          </div>
+          <div class="filter-group">
+            <h4>Price Range</h4>
+            <label><input type="radio" name="price" value="" onchange="applyFilters()" checked> All</label>
+            <label><input type="radio" name="price" value="0-500" onchange="applyFilters()"> Under ₹500</label>
+            <label><input type="radio" name="price" value="500-1000" onchange="applyFilters()"> ₹500 - ₹1000</label>
+            <label><input type="radio" name="price" value="1000-2000" onchange="applyFilters()"> ₹1000 - ₹2000</label>
+            <label><input type="radio" name="price" value="2000-99999" onchange="applyFilters()"> Above ₹2000</label>
+          </div>
+          <div class="filter-group">
+            <h4>Rating</h4>
+            <label><input type="radio" name="rating" value="" onchange="applyFilters()" checked> All</label>
+            <label><input type="radio" name="rating" value="4" onchange="applyFilters()"> ⭐⭐⭐⭐ & up</label>
+            <label><input type="radio" name="rating" value="3" onchange="applyFilters()"> ⭐⭐⭐ & up</label>
+          </div>
+          
+          <div class="filter-group">
+            <h4>Brand</h4>
+            ${[...new Set(state.products.map(p=>p.brand))].map(b=>`<label><input type="checkbox" class="fbrand" value="${b}" onchange="applyFilters()"> ${b}</label>`).join('')}
+          </div>
+          <button class="btn btn-outline btn-block" onclick="clearFilters()">Clear All</button>
+        </div>
+        <div id="shopGrid" class="grid">${filtered.length?filtered.map(productCard).join(''):'<p style="grid-column:1/-1;text-align:center;padding:40px;color:var(--muted)">No products found</p>'}</div>
+      </div>
+    </section>
+  </div>`;
+}
+function toggleFilters(){document.getElementById('filtersPanel').classList.toggle('active')}
+function applyFilters(){
+  let f = [...state.products];
+  const cats = [...document.querySelectorAll('.fcat:checked')].map(c=>c.value);
+  const brands = [...document.querySelectorAll('.fbrand:checked')].map(c=>c.value);
+  const price = document.querySelector('input[name="price"]:checked').value;
+  const rating = document.querySelector('input[name="rating"]:checked').value;
+  if(cats.length) f = f.filter(p=>cats.includes(p.cat));
+  if(brands.length) f = f.filter(p=>brands.includes(p.brand));
+  if(price){const[min,max]=price.split('-').map(Number);f=f.filter(p=>p.price>=min&&p.price<=max)}
+  if(rating) f = f.filter(p=>p.rating>=Number(rating));
+  document.getElementById('shopGrid').innerHTML = f.length?f.map(productCard).join(''):'<p style="grid-column:1/-1;text-align:center;padding:40px;color:var(--muted)">No products found</p>';
+}
+function clearFilters(){
+  document.querySelectorAll('.fcat,.fbrand').forEach(c=>c.checked=false);
+  document.querySelector('input[name="price"][value=""]').checked=true;
+  document.querySelector('input[name="rating"][value=""]').checked=true;
+  applyFilters();
+}
+
+function renderProduct(el, id){
+  const p = state.products.find(x=>x.id===id);
+  if(!p){el.innerHTML='<div class="container"><p>Product not found</p></div>';return}
+  state.currentProduct = p;
+  // 🔥 Use imgs array for gallery, fallback to single img
+  const imgs = (p.imgs && p.imgs.length) ? p.imgs : [p.img, p.img, p.img, p.img, p.img];
+  const mainImgHtml = isImageUrl(imgs[0]) 
+    ? `<img src="${imgs[0]}" alt="${p.name}" onerror="this.style.display='none';this.parentElement.innerHTML+='<span class=\\'img-fallback\\' style=\\'font-size:120px\\'>📦</span>'">`
+    : `<span class="img-fallback" style="font-size:120px">${imgs[0] || '📦'}</span>`;
+  el.innerHTML = `<div class="container">
+    <section>
+      <a onclick="navigate('shop')" style="color:var(--primary);cursor:pointer">← Back to Shop</a>
+      <div class="pd-wrap" style="margin-top:20px">
+        <div class="pd-gallery">
+          <div class="main-img zoom-wrap" id="mainImg" onclick="toggleZoom(this)">${mainImgHtml}</div>
+          <div class="pd-thumbs">
+            ${imgs.map((im,i)=>{
+              const thumbHtml = isImageUrl(im) 
+                ? `<img src="${im}" alt="thumb ${i+1}" onerror="this.style.display='none';this.parentElement.innerHTML+='📦'">`
+                : im;
+              return `<div class="${i===0?'active':''}" onclick="changeImg('${im}',this)">${thumbHtml}</div>`;
+            }).join('')}
+          </div>
+        </div>
+        <div class="pd-info">
+          <div class="card-cat">${p.cat}</div>
+          <h1>${p.name}</h1>
+          <div class="rating">${'⭐'.repeat(Math.round(p.rating))} <span style="color:var(--muted)">(${p.rating} / 5)</span></div>
+          <div class="card-price" style="margin:14px 0">
+            <span class="price">₹${p.price}</span>
+            ${p.old?`<span class="old-price">₹${p.old}</span><span style="color:var(--success);font-weight:600">${Math.round((1-p.price/p.old)*100)}% OFF</span>`:''}
+          </div>
+          <p style="color:var(--muted);line-height:1.6">${p.desc}</p>
+          <div style="margin:14px 0;font-size:14px">
+            <div><b>SKU:</b> ${p.sku}</div>
+            <div><b>Brand:</b> ${p.brand}</div>
+            <div><b>Category:</b> ${p.cat}</div>
+            <div><b>Stock:</b> <span class="stock ${p.stock>0?'in':'out'}">${p.stock>0?`In Stock (${p.stock})`:'Out of Stock'}</span></div>
+          </div>
+          <div>
+            <b>Size:</b>
+            <div class="options" id="sizeOpts">
+              ${p.sizes.map((s,i)=>`<button class="opt-btn ${i===0?'active':''}" onclick="selectOpt(this)">${s}</button>`).join('')}
+            </div>
+          </div>
+          <div>
+            <b>Color:</b>
+            <div class="options" id="colorOpts">
+              ${p.colors.map((c,i)=>`<button class="opt-btn ${i===0?'active':''}" onclick="selectOpt(this)">${c}</button>`).join('')}
+            </div>
+          </div>
+          <div class="qty">
+            <b>Quantity:</b>
+            <button onclick="chgQty(-1)">-</button>
+            <input type="number" id="pdQty" value="1" min="1" max="${p.stock}">
+            <button onclick="chgQty(1)">+</button>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+            <button class="btn btn-primary" onclick="addToCartFromPD()">🛒 Add To Cart</button>
+            <button class="btn btn-success" onclick="buyNow()">⚡ Buy Now</button>
+            <button class="btn btn-outline" onclick="toggleWish(${p.id})">❤️ Wishlist</button>
+          </div>
+          <div style="margin-top:20px">
+            <b>Share:</b>
+            <div class="share-row">
+              <a href="https://wa.me/?text=Check%20this%20out:%20${encodeURIComponent(p.name)}" target="_blank">📱 WhatsApp</a>
+              <a href="https://facebook.com/sharer/sharer.php" target="_blank">📘 Facebook</a>
+              <a href="https://twitter.com/intent/tweet" target="_blank">🐦 Twitter</a>
+              <a href="https://t.me/share/url" target="_blank">✈️ Telegram</a>
+              <a>📷 Instagram</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>`;
+}
+function changeImg(url, el){
+  const mainImg = document.getElementById('mainImg');
+  if(isImageUrl(url)){
+    mainImg.innerHTML = `<img src="${url}" alt="product" onerror="this.style.display='none';this.parentElement.innerHTML+='<span class=\\'img-fallback\\' style=\\'font-size:120px\\'>📦</span>'">`;
+  } else {
+    mainImg.innerHTML = `<span class="img-fallback" style="font-size:120px">${url || '📦'}</span>`;
+  }
+  mainImg.classList.remove('zoomed');
+  document.querySelectorAll('.pd-thumbs div').forEach(d=>d.classList.remove('active'));
+  el.classList.add('active');
+}
+function toggleZoom(el){el.classList.toggle('zoomed')}
+function selectOpt(btn){
+  btn.parentElement.querySelectorAll('.opt-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function chgQty(d){
+  const i = document.getElementById('pdQty');
+  let v = parseInt(i.value)+d;
+  if(v<1)v=1;
+  if(v>state.currentProduct.stock)v=state.currentProduct.stock;
+  i.value=v;
+}
+function addToCartFromPD(){
+  const p = state.currentProduct;
+  const sizeEl = document.querySelector('#sizeOpts .active');
+  const colorEl = document.querySelector('#colorOpts .active');
+  const size = sizeEl?sizeEl.textContent:'Standard';
+  const color = colorEl?colorEl.textContent:'Default';
+  const qty = parseInt(document.getElementById('pdQty').value);
+  addToCart(p.id, qty, size, color);
+}
+function buyNow(){addToCartFromPD();navigate('checkout')}
+
+function addToCart(id, qty=1, size='Standard', color='Default'){
+  const p = state.products.find(x=>x.id===id);
+  if(!p) return;
+  const key = `${id}-${size}-${color}`;
+  const existing = state.cart.find(c=>c.key===key);
+  if(existing){existing.qty+=qty}
+  else{state.cart.push({key,id,qty,size,color})}
+  save();updateBadges();renderCart();
+  toast(`✅ ${p.name} added to cart`);
+}
+function removeFromCart(key){
+  state.cart = state.cart.filter(c=>c.key!==key);
+  save();updateBadges();renderCart();
+}
+function updateQty(key, d){
+  const item = state.cart.find(c=>c.key===key);
+  if(!item) return;
+  item.qty += d;
+  if(item.qty<1) removeFromCart(key);
+  else{save();updateBadges();renderCart()}
+}
+function renderCart(){
+  const body = document.getElementById('cartBody');
+  const foot = document.getElementById('cartFoot');
+  if(!state.cart.length){
+    body.innerHTML='<p style="text-align:center;color:var(--muted);padding:40px">Your cart is empty</p>';
+    foot.innerHTML='';return;
+  }
+  body.innerHTML = state.cart.map(c=>{
+    const p = state.products.find(x=>x.id===c.id);
+    if(!p) return '';
+    const imgHtml = isImageUrl(p.img)
+      ? `<img src="${p.img}" alt="${p.name}" onerror="this.style.display='none';this.parentElement.innerHTML+='📦'">`
+      : p.img || '📦';
+    return `<div class="cart-item">
+      <div class="cart-item-img">${imgHtml}</div>
+      <div class="cart-item-info">
+        <h4>${p.name}</h4>
+        <div class="meta">Size: ${c.size} | Color: ${c.color}</div>
+        <div class="price">₹${p.price*c.qty}</div>
+        <div style="display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap">
+          <button class="btn btn-outline btn-sm" onclick="updateQty('${c.key}',-1)">-</button>
+          <span>${c.qty}</span>
+          <button class="btn btn-outline btn-sm" onclick="updateQty('${c.key}',1)">+</button>
+          <button class="btn btn-danger btn-sm" onclick="removeFromCart('${c.key}')" style="margin-left:auto">🗑</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  const sub = state.cart.reduce((s,c)=>{const p=state.products.find(x=>x.id===c.id);return s+(p?p.price*c.qty:0)},0);
+  const ship = sub>999?0:50;
+  foot.innerHTML = `
+    <div style="margin-bottom:10px">
+      <input type="text" id="coupon" placeholder="Coupon code (try SAVE10)" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text)">
+    </div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>Subtotal:</span><b>₹${sub}</b></div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>Shipping:</span><b>₹${ship}</b></div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:14px;font-size:18px"><span>Total:</span><b style="color:var(--primary)">₹${sub+ship}</b></div>
+    <button class="btn btn-primary btn-block" onclick="goCheckout()">Proceed to Checkout</button>
+  `;
+}
+function goCheckout(){
+  if(!state.currentUser){toast('⚠ Please login first');toggleCart();openAuth('login');return}
+  toggleCart();navigate('checkout');
+}
+function toggleCart(){
+  document.getElementById('cartDrawer').classList.toggle('active');
+  renderCart();
+}
+
+function toggleWish(id){
+  const i = state.wishlist.indexOf(id);
+  if(i>-1){state.wishlist.splice(i,1);toast('Removed from wishlist')}
+  else{state.wishlist.push(id);toast('❤️ Added to wishlist')}
+  save();updateBadges();
+  if(state.currentView==='home') renderHome(document.getElementById('app'));
+  if(state.currentView==='shop'||state.currentView==='search') renderShop(document.getElementById('app'), window._shopFilter||{});
+  if(state.currentView==='product') renderProduct(document.getElementById('app'), id);
+  renderWishlist();
+}
+function renderWishlist(){
+  const body = document.getElementById('wishBody');
+  if(!state.wishlist.length){body.innerHTML='<p style="text-align:center;color:var(--muted);padding:40px">Wishlist is empty</p>';return}
+  body.innerHTML = state.wishlist.map(id=>{
+    const p = state.products.find(x=>x.id===id);
+    if(!p) return '';
+    const imgHtml = isImageUrl(p.img)
+      ? `<img src="${p.img}" alt="${p.name}" onerror="this.style.display='none';this.parentElement.innerHTML+='📦'">`
+      : p.img || '📦';
+    return `<div class="cart-item">
+      <div class="cart-item-img">${imgHtml}</div>
+      <div class="cart-item-info">
+        <h4>${p.name}</h4>
+        <div class="price">₹${p.price}</div>
+        <div style="display:flex;gap:6px;margin-top:6px">
+          <button class="btn btn-primary btn-sm" onclick="addToCart(${p.id});toggleWish(${p.id})">🛒 Add</button>
+          <button class="btn btn-danger btn-sm" onclick="toggleWish(${p.id})">🗑</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function toggleWishlist(){
+  document.getElementById('wishDrawer').classList.toggle('active');
+  renderWishlist();
+}
+
+let searchTimeout;
+function liveSearch(v){
+  clearTimeout(searchTimeout);
+  searchTimeout = setTimeout(()=>{
+    if(v.length>1) navigate('search',{search:v});
+    else if(state.currentView==='search') navigate('home');
+  },300);
+}
+function doSearch(){const v = document.getElementById('searchInput').value;if(v) navigate('search',{search:v})}
+function filterBy(f){navigate('shop',{filter:f})}
+
+function renderCheckout(el){
+  if(!state.currentUser){el.innerHTML='<div class="container"><p>Please login to checkout. <a onclick="openAuth(\'login\')" style="color:var(--primary);cursor:pointer">Login</a></p></div>';return}
+  if(!state.cart.length){el.innerHTML='<div class="container"><p>Your cart is empty. <a onclick="navigate(\'shop\')" style="color:var(--primary);cursor:pointer">Shop now</a></p></div>';return}
+  const u = state.currentUser;
+  const sub = state.cart.reduce((s,c)=>{const p=state.products.find(x=>x.id===c.id);return s+(p?p.price*c.qty:0)},0);
+  const ship = sub>999?0:50;
+  el.innerHTML = `<div class="container">
+    <section>
+      <h2>📋 Checkout</h2>
+      <div class="checkout-wrap" style="margin-top:20px">
+        <form onsubmit="placeOrder(event)" style="background:var(--card);padding:22px;border-radius:14px;border:1px solid var(--border)">
+          <h3 style="margin-bottom:16px">Shipping Details</h3>
+          <div class="form-group"><label>Full Name</label><input name="name" value="${u.name||''}" required></div>
+          <div class="form-group"><label>Phone</label><input name="phone" value="${u.phone||''}" required pattern="[0-9]{10}"></div>
+          <div class="form-group"><label>Email</label><input type="email" name="email" value="${u.email||''}" required></div>
+          <div class="form-group"><label>Address</label><textarea name="address" rows="2" required></textarea></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div class="form-group"><label>City</label><input name="city" required></div>
+            <div class="form-group"><label>State</label><input name="state" required></div>
+          </div>
+          <div class="form-group"><label>Pincode</label><input name="pincode" required pattern="[0-9]{6}"></div>
+          <button type="submit" class="btn btn-primary btn-block">Place Order</button>
+        </form>
+        <div style="background:var(--card);padding:22px;border-radius:14px;border:1px solid var(--border);height:fit-content">
+          <h3 style="margin-bottom:16px">Order Summary</h3>
+          ${state.cart.map(c=>{const p=state.products.find(x=>x.id===c.id);return p?`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px"><span>${p.name} × ${c.qty}</span><span>₹${p.price*c.qty}</span></div>`:''}).join('')}
+          <div style="margin-top:14px">
+            <div style="display:flex;justify-content:space-between"><span>Subtotal:</span><b>₹${sub}</b></div>
+            <div style="display:flex;justify-content:space-between"><span>Shipping:</span><b>₹${ship}</b></div>
+            <div style="display:flex;justify-content:space-between;margin-top:10px;font-size:18px"><span>Total:</span><b style="color:var(--primary)">₹${sub+ship}</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>`;
+}
+function placeOrder(e){
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const data = Object.fromEntries(fd);
+  const sub = state.cart.reduce((s,c)=>{const p=state.products.find(x=>x.id===c.id);return s+(p?p.price*c.qty:0)},0);
+  const ship = sub>999?0:50;
+  const order = {
+    id:Date.now(),userId:state.currentUser.id,customer:data,
+    items:state.cart.map(c=>{const p=state.products.find(x=>x.id===c.id);return{...c,name:p.name,price:p.price,img:p.img}}),
+    subtotal:sub,shipping:ship,total:sub+ship,status:'Pending',date:new Date().toISOString()
+  };
+  state.orders.push(order);
+  state.cart = [];
+  save();updateBadges();
+  addNotif(`🛍 New order #${order.id} from ${data.name}`);
+  toast('✅ Order placed successfully!');
+  navigate('home');
+}
+
+/* ============ ADMIN LOGIN ============ */
+function openAdminLogin(){
+  if(state.currentUser && state.currentUser.role === 'admin'){navigate('admin');return}
+  const adminExists = state.users.some(u => u.role === 'admin' && u.username === 'admin');
+  if(!adminExists){state.users.unshift({...DEFAULT_ADMIN});save()}
+  const box = document.getElementById('modalBox');
+  box.innerHTML = `<button class="modal-close" onclick="closeModal()">✕</button>
+    <h2>🔐 Admin Login</h2>
+    <div class="error-msg" id="loginError"></div>
+    <div class="login-hint">
+      <b>🔑 Default Admin Credentials:</b><br>
+      👤 Username: <code>admin</code><br>
+      🔒 Password: <code>admin123</code>
+    </div>
+    <form onsubmit="doAdminLogin(event)" style="margin-top:10px">
+      <div class="form-group">
+        <label>👤 Username</label>
+        <input name="username" id="adminUsername" required placeholder="Enter admin username" autocomplete="username" value="admin">
+      </div>
+      <div class="form-group">
+        <label>🔒 Password</label>
+        <input name="password" id="adminPassword" type="password" required placeholder="Enter admin password" autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn btn-primary btn-block" style="margin-top:10px">🔓 Login to Admin Panel</button>
+    </form>
+    <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border)">
+      <p style="font-size:12px;color:var(--muted);margin-bottom:10px;text-align:center">⚠️ Still not working? Try these options:</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-warn btn-sm" style="flex:1" onclick="resetAdminCredentials()">🔄 Reset Admin</button>
+        <button class="btn btn-danger btn-sm" style="flex:1" onclick="clearAllData()">🗑️ Clear All Data</button>
+      </div>
+    </div>`;
+  document.getElementById('modal').classList.add('active');
+  setTimeout(() => {const pwd = document.getElementById('adminPassword');if(pwd) pwd.focus()}, 100);
+}
+function showLoginError(msg){
+  const errEl = document.getElementById('loginError');
+  if(errEl){errEl.textContent = msg;errEl.classList.add('show');setTimeout(() => errEl.classList.remove('show'), 5000)}
+}
+function doAdminLogin(e){
+  e.preventDefault();
+  const fd = Object.fromEntries(new FormData(e.target));
+  const username = fd.username.trim().toLowerCase();
+  const password = fd.password;
+  let admin = state.users.find(u => 
+    u.role === 'admin' && 
+    (u.username?.toLowerCase() === username || u.email?.toLowerCase() === username)
+  );
+  if(!admin){
+    state.users.unshift({...DEFAULT_ADMIN});
+    save();
+    admin = state.users.find(u => u.role === 'admin' && u.username === 'admin');
+  }
+  if(admin.password !== password){
+    showLoginError(`❌ Wrong password! Correct password is: admin123`);
+    return;
+  }
+  if(admin.blocked){showLoginError('❌ Admin account is blocked. Clear data to reset.');return}
+  state.currentUser = admin;
+  save();updateBadges();closeModal();
+  toast(`✅ Welcome Admin ${admin.name}!`);
+  navigate('admin');
+}
+function resetAdminCredentials(){
+  if(!confirm('Reset admin credentials to default?\n\nUsername: admin\nPassword: admin123')) return;
+  state.users = state.users.filter(u => u.role !== 'admin');
+  state.users.unshift({...DEFAULT_ADMIN});
+  if(state.currentUser && state.currentUser.role === 'admin') state.currentUser = state.users[0];
+  save();toast('✅ Admin credentials reset successfully!');
+  openAdminLogin();
+}
+function clearAllData(){
+  if(!confirm('⚠️ WARNING: This will delete ALL data including products, orders, users. Continue?')) return;
+  if(!confirm('🔥 FINAL WARNING: This cannot be undone! Continue?')) return;
+  localStorage.clear();
+  toast('✅ All data cleared. Reloading...');
+  setTimeout(() => location.reload(), 1000);
+}
+
+/* ============ USER AUTH ============ */
+function openAuth(mode){
+  const box = document.getElementById('modalBox');
+  if(mode==='login'){
+    box.innerHTML = `<button class="modal-close" onclick="closeModal()">✕</button>
+      <h2>👤 User Login</h2>
+      <form onsubmit="doLogin(event)" style="margin-top:16px">
+        <div class="form-group"><label>Username or Email</label><input name="login" required placeholder="Enter username or email"></div>
+        <div class="form-group"><label>Password</label><input name="password" type="password" required></div>
+        <button class="btn btn-primary btn-block">Login</button>
+        <p style="text-align:center;margin-top:12px;font-size:13px">
+          <a onclick="openAuth('forgot')" style="color:var(--primary);cursor:pointer">Forgot Password?</a> | 
+          <a onclick="openAuth('register')" style="color:var(--primary);cursor:pointer">Register</a>
+        </p>
+        <p style="text-align:center;margin-top:10px;font-size:12px;color:var(--muted)">
+          🔐 <a onclick="closeModal();setTimeout(openAdminLogin,100)" style="color:var(--primary);cursor:pointer;font-weight:600">Admin Login</a>
+        </p>
+      </form>`;
+  } else if(mode==='register'){
+    box.innerHTML = `<button class="modal-close" onclick="closeModal()">✕</button>
+      <h2>📝 Register</h2>
+      <form onsubmit="doRegister(event)" style="margin-top:16px">
+        <div class="form-group"><label>Full Name</label><input name="name" required></div>
+        <div class="form-group"><label>Username</label><input name="username" required pattern="[a-zA-Z0-9_]{3,20}"></div>
+        <div class="form-group"><label>Email</label><input name="email" type="email" required></div>
+        <div class="form-group"><label>Phone</label><input name="phone" required pattern="[0-9]{10}"></div>
+        <div class="form-group"><label>Password</label><input name="password" type="password" required minlength="6"></div>
+        <button class="btn btn-primary btn-block">Create Account</button>
+        <p style="text-align:center;margin-top:12px;font-size:13px"><a onclick="openAuth('login')" style="color:var(--primary);cursor:pointer">Already have account? Login</a></p>
+      </form>`;
+  } else if(mode==='forgot'){
+    box.innerHTML = `<button class="modal-close" onclick="closeModal()">✕</button>
+      <h2>🔑 Forgot Password</h2>
+      <form onsubmit="doForgot(event)" style="margin-top:16px">
+        <div class="form-group"><label>Email</label><input name="email" type="email" required></div>
+        <button class="btn btn-primary btn-block">Send Reset Link</button>
+      </form>`;
+  }
+  document.getElementById('modal').classList.add('active');
+}
+function doLogin(e){
+  e.preventDefault();
+  const fd = Object.fromEntries(new FormData(e.target));
+  const login = fd.login.trim();
+  const u = state.users.find(x=>(x.username===login || x.email===login) && x.password===fd.password);
+  if(!u){toast('❌ Invalid credentials');return}
+  if(u.blocked){toast('❌ Account blocked. Contact admin.');return}
+  state.currentUser = u;save();updateBadges();closeModal();
+  toast(`✅ Welcome ${u.name}`);
+}
+function doRegister(e){
+  e.preventDefault();
+  const fd = Object.fromEntries(new FormData(e.target));
+  if(state.users.find(u=>u.email===fd.email)){toast('❌ Email already exists');return}
+  if(state.users.find(u=>u.username===fd.username)){toast('❌ Username already taken');return}
+  const u = {id:Date.now(),...fd,role:'user',addresses:[],orders:[],blocked:false};
+  state.users.push(u);state.currentUser = u;save();updateBadges();closeModal();
+  addNotif(`👤 New customer registered: ${fd.name}`);
+  toast('✅ Account created!');
+}
+function doForgot(e){e.preventDefault();toast('✅ Reset link sent to your email');closeModal()}
+function logout(){state.currentUser = null;save();updateBadges();toast('👋 Logged out');navigate('home')}
+function openUserMenu(){
+  if(!state.currentUser){openAuth('login');return}
+  const u = state.currentUser;
+  const box = document.getElementById('modalBox');
+  box.innerHTML = `<button class="modal-close" onclick="closeModal()">✕</button>
+    <div style="text-align:center;margin-bottom:20px">
+      <div class="avatar" style="width:70px;height:70px;font-size:28px;margin:0 auto 10px">${u.name[0]}</div>
+      <h3>${u.name}</h3>
+      <p style="color:var(--muted);font-size:13px">@${u.username||''}</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <button class="btn btn-outline" onclick="showProfile()">👤 My Profile</button>
+      <button class="btn btn-outline" onclick="showOrders()">📦 My Orders</button>
+      <button class="btn btn-outline" onclick="showAddresses()">📍 Saved Addresses</button>
+      <button class="btn btn-outline" onclick="closeModal();toggleWishlist()">❤️ Wishlist</button>
+      ${u.role==='admin'?`<button class="btn btn-primary" onclick="closeModal();navigate('admin')">🛠 Admin Panel</button>`:''}
+      <button class="btn btn-danger" onclick="logout()">🚪 Logout</button>
+    </div>`;
+  document.getElementById('modal').classList.add('active');
+}
+function showProfile(){
+  const u = state.currentUser;
+  const box = document.getElementById('modalBox');
+  box.innerHTML = `<button class="modal-close" onclick="closeModal()">✕</button>
+    <h2>👤 Edit Profile</h2>
+    <form onsubmit="updateProfile(event)" style="margin-top:16px">
+      <div class="form-group"><label>Name</label><input name="name" value="${u.name}" required></div>
+      <div class="form-group"><label>Username</label><input name="username" value="${u.username||''}" required></div>
+      <div class="form-group"><label>Email</label><input name="email" type="email" value="${u.email}" required></div>
+      <div class="form-group"><label>Phone</label><input name="phone" value="${u.phone||''}" required></div>
+      <button class="btn btn-primary btn-block">Update</button>
+    </form>`;
+}
+function updateProfile(e){
+  e.preventDefault();
+  const fd = Object.fromEntries(new FormData(e.target));
+  Object.assign(state.currentUser, fd);
+  const idx = state.users.findIndex(u=>u.id===state.currentUser.id);
+  state.users[idx] = state.currentUser;
+  save();closeModal();toast('✅ Profile updated');updateBadges();
+}
+function showOrders(){
+  const orders = state.orders.filter(o=>o.userId===state.currentUser.id);
+  const box = document.getElementById('modalBox');
+  box.innerHTML = `<button class="modal-close" onclick="closeModal()">✕</button>
+    <h2>📦 My Orders</h2>
+    <div style="margin-top:16px;max-height:400px;overflow-y:auto">
+      ${orders.length?orders.map(o=>`
+        <div style="padding:12px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b>Order #${o.id}</b><span class="status ${o.status.toLowerCase()}">${o.status}</span></div>
+          <div style="font-size:12px;color:var(--muted);margin:6px 0">${new Date(o.date).toLocaleString()}</div>
+          <div style="font-size:13px">${o.items.length} items • Total: <b>₹${o.total}</b></div>
+        </div>`).join(''):'<p style="text-align:center;color:var(--muted);padding:20px">No orders yet</p>'}
+    </div>`;
+}
+function showAddresses(){
+  const u = state.currentUser;
+  const box = document.getElementById('modalBox');
+  box.innerHTML = `<button class="modal-close" onclick="closeModal()">✕</button>
+    <h2>📍 Saved Addresses</h2>
+    <div style="margin-top:16px">
+      ${u.addresses&&u.addresses.length?u.addresses.map((a,i)=>`<div style="padding:12px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px">${a}</div>`).join(''):'<p style="color:var(--muted);padding:10px">No saved addresses</p>'}
+      <button class="btn btn-primary btn-block" onclick="addAddress()">+ Add New Address</button>
+    </div>`;
+}
+function addAddress(){
+  const addr = prompt('Enter full address:');
+  if(addr){state.currentUser.addresses = state.currentUser.addresses||[];state.currentUser.addresses.push(addr);save();showAddresses()}
+}
+function closeModal(){document.getElementById('modal').classList.remove('active')}
+
+/* ============ ADMIN PANEL ============ */
+function renderAdmin(el){
+  if(!state.currentUser || state.currentUser.role!=='admin'){
+    el.innerHTML='<div class="container" style="padding:40px 20px;text-align:center"><h2>🔒 Access Denied</h2><p style="margin:14px 0;color:var(--muted)">Please login as admin to access this panel.</p><button class="btn btn-primary" onclick="openAdminLogin()">🔐 Login as Admin</button></div>';return;
+  }
+  el.innerHTML = `<div class="admin-wrap">
+    <div class="admin-side" id="adminSide">
+      <h3>🛠 Admin Panel</h3>
+      <div class="admin-menu">
+        <a class="${state.adminTab==='dashboard'?'active':''}" onclick="adminTab('dashboard')">📊 Dashboard</a>
+        <a class="${state.adminTab==='products'?'active':''}" onclick="adminTab('products')">📦 Products</a>
+        <a class="${state.adminTab==='categories'?'active':''}" onclick="adminTab('categories')">📂 Categories</a>
+        <a class="${state.adminTab==='orders'?'active':''}" onclick="adminTab('orders')">🛍 Orders</a>
+        <a class="${state.adminTab==='customers'?'active':''}" onclick="adminTab('customers')">👥 Customers</a>
+        <a class="${state.adminTab==='reviews'?'active':''}" onclick="adminTab('reviews')">⭐ Reviews</a>
+        <a class="${state.adminTab==='settings'?'active':''}" onclick="adminTab('settings')">⚙ Settings</a>
+        <a class="${state.adminTab==='theme'?'active':''}" onclick="adminTab('theme')">🎨 Theme</a>
+        <a onclick="navigate('home')">🏠 View Site</a>
+        <a onclick="logout()">🚪 Logout</a>
+      </div>
+    </div>
+    <div class="admin-main" id="adminContent"></div>
+    <button class="admin-toggle" onclick="document.getElementById('adminSide').classList.toggle('active')">☰</button>
+  </div>`;
+  renderAdminContent();
+}
+function adminTab(t){
+  state.adminTab=t;
+  document.querySelectorAll('.admin-menu a').forEach(a=>a.classList.remove('active'));
+  const menuItems = document.querySelectorAll('.admin-menu a');
+  const tabs = ['dashboard','products','categories','orders','customers','reviews','settings','theme'];
+  const idx = tabs.indexOf(t);
+  if(idx>=0 && menuItems[idx]) menuItems[idx].classList.add('active');
+  renderAdminContent();
+  if(window.innerWidth<=900) document.getElementById('adminSide').classList.remove('active');
+}
+function renderAdminContent(){
+  const el = document.getElementById('adminContent');
+  if(!el) return;
+  const t = state.adminTab;
+  if(t==='dashboard') renderDashboard(el);
+  else if(t==='products') renderAdminProducts(el);
+  else if(t==='categories') renderAdminCats(el);
+  else if(t==='orders') renderAdminOrders(el);
+  else if(t==='customers') renderAdminCustomers(el);
+  else if(t==='reviews') renderAdminReviews(el);
+  else if(t==='settings') renderAdminSettings(el);
+  else if(t==='theme') renderAdminTheme(el);
+}
+function renderDashboard(el){
+  const revenue = state.orders.reduce((s,o)=>s+o.total,0);
+  const pending = state.orders.filter(o=>o.status==='Pending').length;
+  const lowStock = state.products.filter(p=>p.stock<10).length;
+  const daily = [1200,1800,1500,2200,1900,2800,2400];
+  const max = Math.max(...daily);
+  el.innerHTML = `
+    <h2>📊 Dashboard</h2>
+    <div class="stat-grid" style="margin-top:16px">
+      <div class="stat"><span class="ico">📦</span><h4>Total Products</h4><div class="val">${state.products.length}</div></div>
+      <div class="stat"><span class="ico">🛍</span><h4>Total Orders</h4><div class="val">${state.orders.length}</div></div>
+      <div class="stat"><span class="ico">👥</span><h4>Total Users</h4><div class="val">${state.users.length}</div></div>
+      <div class="stat"><span class="ico">💰</span><h4>Total Revenue</h4><div class="val">₹${revenue}</div></div>
+      <div class="stat"><span class="ico">⏳</span><h4>Pending Orders</h4><div class="val">${pending}</div></div>
+      <div class="stat"><span class="ico">⚠</span><h4>Low Stock</h4><div class="val">${lowStock}</div></div>
+    </div>
+    <div class="chart">
+      <h3 style="margin-bottom:16px">📈 Daily Sales (Last 7 days)</h3>
+      <div class="bars">${daily.map((v,i)=>`<div class="bar" style="height:${(v/max)*100}%"><span>₹${v}</span></div>`).join('')}</div>
+      <div class="bar-labels">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div>${d}</div>`).join('')}</div>
+    </div>
+    <div class="chart">
+      <h3 style="margin-bottom:16px">🏆 Top Products</h3>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Image</th><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Rating</th></tr>
+          ${[...state.products].sort((a,b)=>b.rating-a.rating).slice(0,5).map(p=>{
+            const imgHtml = isImageUrl(p.img)
+              ? `<img src="${p.img}" class="admin-product-img" onerror="this.outerHTML='📦'">`
+              : p.img || '📦';
+            return `<tr><td>${imgHtml}</td><td>${p.name}</td><td>${p.cat}</td><td>₹${p.price}</td><td>${p.stock}</td><td>${'⭐'.repeat(Math.round(p.rating))}</td></tr>`;
+          }).join('')}
+        </table>
+      </div>
+    </div>
+  `;
+}
+function renderAdminProducts(el){
+  el.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px;flex-wrap:wrap">
+      <h2>📦 Products</h2>
+      <button class="btn btn-primary" onclick="editProduct()">+ Add Product</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Image</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr>
+        ${state.products.map(p=>{
+          const imgHtml = isImageUrl(p.img)
+            ? `<img src="${p.img}" class="admin-product-img" onerror="this.outerHTML='📦'">`
+            : `<span style="font-size:26px">${p.img || '📦'}</span>`;
+          return `<tr>
+            <td>${imgHtml}</td>
+            <td>${p.name}<br><small style="color:var(--muted)">SKU: ${p.sku}</small></td>
+            <td>${p.cat}</td>
+            <td>₹${p.price}</td>
+            <td>${p.stock}</td>
+            <td>
+              <button class="btn btn-outline btn-sm" onclick="editProduct(${p.id})">✏</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteProduct(${p.id})">🗑</button>
+            </td>
+          </tr>`;
+        }).join('')}
+      </table>
+    </div>
+  `;
+}
+function editProduct(id){
+  const p = id?state.products.find(x=>x.id===id):{id:0,name:'',cat:state.categories[0]?.name||'',price:0,old:0,rating:4.5,stock:0,sku:'',brand:'',desc:'',sizes:['M'],colors:['Black'],img:'https://picsum.photos/seed/newproduct/600/600',imgs:['https://picsum.photos/seed/newproduct1/600/600','https://picsum.photos/seed/newproduct2/600/600','https://picsum.photos/seed/newproduct3/600/600','https://picsum.photos/seed/newproduct4/600/600','https://picsum.photos/seed/newproduct5/600/600'],featured:false,trending:false,new:false,best:false};
+  const imgsArr = (p.imgs && p.imgs.length >= 5) ? p.imgs : [p.img,p.img,p.img,p.img,p.img];
+  const box = document.getElementById('modalBox');
+  box.innerHTML = `<button class="modal-close" onclick="closeModal()">✕</button>
+    <h2>${id?'Edit':'Add'} Product</h2>
+    <form onsubmit="saveProduct(event,${id||0})" style="margin-top:16px">
+      <div class="form-group"><label>Product Name</label><input name="name" value="${p.name}" required></div>
+      <div class="form-group"><label>Category</label><select name="cat">${state.categories.map(c=>`<option ${c.name===p.cat?'selected':''}>${c.name}</option>`).join('')}</select></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="form-group"><label>Price (₹)</label><input type="number" name="price" value="${p.price}" required></div>
+        <div class="form-group"><label>Old Price (₹)</label><input type="number" name="old" value="${p.old||''}"></div>
+      </div>
+      <div class="form-group"><label>Stock</label><input type="number" name="stock" value="${p.stock}" required></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="form-group"><label>SKU</label><input name="sku" value="${p.sku}" required></div>
+        <div class="form-group"><label>Brand</label><input name="brand" value="${p.brand}" required></div>
+      </div>
+      <div class="form-group"><label>Description</label><textarea name="desc" rows="3" required>${p.desc}</textarea></div>
+      <div class="form-group"><label>Sizes (comma separated)</label><input name="sizes" value="${p.sizes.join(',')}" required></div>
+      <div class="form-group"><label>Colors (comma separated)</label><input name="colors" value="${p.colors.join(',')}" required></div>
+      
+      <div class="form-group">
+        <label>🖼️ Main Image URL</label>
+        <input name="img" id="mainImgUrl" value="${p.img}" required placeholder="https://picsum.photos/seed/val1/600/600" oninput="previewMainImg(this.value)">
+        <div class="img-preview" id="mainImgPreview">
+          ${isImageUrl(p.img) ? `<img src="${p.img}" onerror="this.parentElement.innerHTML='<span class=\\'no-img\\'>❌ Image failed to load</span>'">` : '<span class="no-img">Enter URL above</span>'}
+        </div>
+        <small style="color:var(--muted);font-size:11px;margin-top:4px;display:block">💡 Example: https://picsum.photos/seed/val1/600/600</small>
+      </div>
+      
+      <div class="form-group">
+        <label>🖼️ 5 Gallery Image URLs (comma separated)</label>
+        <textarea name="imgs" rows="3" placeholder="https://picsum.photos/seed/val1/600/600, https://picsum.photos/seed/val2/600/600, ..." required>${imgsArr.join(', ')}</textarea>
+        <small style="color:var(--muted);font-size:11px;margin-top:4px;display:block">💡 5 image URLs separated by commas</small>
+      </div>
+      
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <label><input type="checkbox" name="featured" ${p.featured?'checked':''}> Featured</label>
+        <label><input type="checkbox" name="trending" ${p.trending?'checked':''}> Trending</label>
+        <label><input type="checkbox" name="new" ${p.new?'checked':''}> New</label>
+        <label><input type="checkbox" name="best" ${p.best?'checked':''}> Best Seller</label>
+      </div>
+      <button class="btn btn-primary btn-block" style="margin-top:14px">Save Product</button>
+    </form>`;
+  document.getElementById('modal').classList.add('active');
+}
+function previewMainImg(url){
+  const preview = document.getElementById('mainImgPreview');
+  if(!preview) return;
+  if(isImageUrl(url)){
+    preview.innerHTML = `<img src="${url}" onerror="this.parentElement.innerHTML='<span class=\\'no-img\\'>❌ Invalid URL</span>'">`;
+  } else {
+    preview.innerHTML = '<span class="no-img">Enter valid image URL</span>';
+  }
+}
+function saveProduct(e, id){
+  e.preventDefault();
+  const fd = Object.fromEntries(new FormData(e.target));
+  // 🔥 Parse image URLs
+  const mainImg = fd.img.trim();
+  const imgsArr = fd.imgs.split(',').map(s => s.trim()).filter(Boolean);
+  
+  const data = {
+    ...fd,
+    img: mainImg,
+    imgs: imgsArr.length >= 5 ? imgsArr : [mainImg, mainImg, mainImg, mainImg, mainImg],
+    price:Number(fd.price), old:Number(fd.old)||0, stock:Number(fd.stock),
+    rating:4.5, sizes:fd.sizes.split(',').map(s=>s.trim()).filter(Boolean), colors:fd.colors.split(',').map(s=>s.trim()).filter(Boolean),
+    featured:!!fd.featured, trending:!!fd.trending, new:!!fd.new, best:!!fd.best
+  };
+  if(id){
+    const idx = state.products.findIndex(p=>p.id===id);
+    state.products[idx] = {...state.products[idx], ...data};
+  } else {
+    data.id = Date.now();
+    state.products.push(data);
+  }
+  save();closeModal();renderAdminContent();
+  toast('✅ Product saved');
+}
+function deleteProduct(id){
+  if(!confirm('Delete this product?')) return;
+  state.products = state.products.filter(p=>p.id!==id);
+  save();renderAdminContent();toast('🗑 Product deleted');
+}
+function renderAdminCats(el){
+  el.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px;flex-wrap:wrap">
+      <h2>📂 Categories</h2>
+      <button class="btn btn-primary" onclick="editCat()">+ Add Category</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Icon</th><th>Name</th><th>Products</th><th>Actions</th></tr>
+        ${state.categories.map(c=>{
+          const count = state.products.filter(p=>p.cat===c.name).length;
+          return `<tr><td style="font-size:26px">${c.icon}</td><td>${c.name}</td><td>${count}</td>
+            <td>
+              <button class="btn btn-outline btn-sm" onclick="editCat(${c.id})">✏</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteCat(${c.id})">🗑</button>
+            </td></tr>`;
+        }).join('')}
+      </table>
+    </div>
+  `;
+}
+function editCat(id){
+  const c = id?state.categories.find(x=>x.id===id):{id:0,name:'',icon:'📦'};
+  const box = document.getElementById('modalBox');
+  box.innerHTML = `<button class="modal-close" onclick="closeModal()">✕</button>
+    <h2>${id?'Edit':'Add'} Category</h2>
+    <form onsubmit="saveCat(event,${id||0})" style="margin-top:16px">
+      <div class="form-group"><label>Name</label><input name="name" value="${c.name}" required></div>
+      <div class="form-group"><label>Icon (emoji)</label><input name="icon" value="${c.icon}" required></div>
+      <button class="btn btn-primary btn-block">Save</button>
+    </form>`;
+  document.getElementById('modal').classList.add('active');
+}
+function saveCat(e, id){
+  e.preventDefault();
+  const fd = Object.fromEntries(new FormData(e.target));
+  if(id){
+    const idx = state.categories.findIndex(c=>c.id===id);
+    const oldName = state.categories[idx].name;
+    state.products.forEach(p=>{if(p.cat===oldName)p.cat=fd.name});
+    state.categories[idx] = {...state.categories[idx], ...fd};
+  } else {
+    fd.id = Date.now();
+    state.categories.push(fd);
+  }
+  save();closeModal();renderAdminContent();toast('✅ Category saved');
+}
+function deleteCat(id){
+  if(!confirm('Delete this category?')) return;
+  state.categories = state.categories.filter(c=>c.id!==id);
+  save();renderAdminContent();toast('🗑 Category deleted');
+}
+function renderAdminOrders(el){
+  el.innerHTML = `
+    <h2>🛍 Orders</h2>
+    <div class="table-wrap" style="margin-top:16px">
+      <table>
+        <tr><th>Order ID</th><th>Customer</th><th>Phone</th><th>Address</th><th>Items</th><th>Total</th><th>Status</th><th>Actions</th></tr>
+        ${state.orders.length?state.orders.map(o=>`<tr>
+          <td>#${o.id}</td>
+          <td>${o.customer.name}</td>
+          <td>${o.customer.phone}</td>
+          <td style="white-space:normal;min-width:150px">${o.customer.address}, ${o.customer.city}</td>
+          <td style="white-space:normal;min-width:160px">
+            ${o.items.map(i=>{
+              const imgHtml = isImageUrl(i.img)
+                ? `<img src="${i.img}" style="width:30px;height:30px;border-radius:4px;object-fit:cover;vertical-align:middle" onerror="this.outerHTML='📦'">`
+                : (i.img || '📦');
+              return `<div style="font-size:11px;margin-bottom:4px">${imgHtml} ${i.name} × ${i.qty}<br><small>${i.size}, ${i.color}</small></div>`;
+            }).join('')}
+          </td>
+          <td>₹${o.total}</td>
+          <td><span class="status ${o.status.toLowerCase()}">${o.status}</span></td>
+          <td>
+            <select onchange="updateOrderStatus(${o.id},this.value)" style="padding:4px;border-radius:6px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:12px">
+              ${['Pending','Processing','Shipped','Delivered','Cancelled'].map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}
+            </select>
+            <button class="btn btn-danger btn-sm" onclick="deleteOrder(${o.id})" style="margin-top:4px;width:100%">🗑 Delete</button>
+          </td>
+        </tr>`).join(''):'<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:30px">No orders yet</td></tr>'}
+      </table>
+    </div>
+  `;
+}
+function updateOrderStatus(id, status){
+  const o = state.orders.find(x=>x.id===id);
+  if(o){o.status = status;save();toast('✅ Status updated')}
+}
+function deleteOrder(id){
+  if(!confirm('Delete this order?')) return;
+  state.orders = state.orders.filter(o=>o.id!==id);
+  save();renderAdminContent();toast('🗑 Order deleted');
+}
+function renderAdminCustomers(el){
+  el.innerHTML = `
+    <h2>👥 Customers</h2>
+    <div class="table-wrap" style="margin-top:16px">
+      <table>
+        <tr><th>Name</th><th>Username</th><th>Email</th><th>Phone</th><th>Role</th><th>Status</th><th>Actions</th></tr>
+        ${state.users.map(u=>`<tr>
+          <td>${u.name}</td>
+          <td>@${u.username||'-'}</td>
+          <td>${u.email}</td>
+          <td>${u.phone||'-'}</td>
+          <td>${u.role}</td>
+          <td>${u.blocked?'<span class="status cancelled">Blocked</span>':'<span class="status delivered">Active</span>'}</td>
+          <td>
+            <button class="btn btn-outline btn-sm" onclick="toggleBlock(${u.id})">${u.blocked?'✅ Unblock':'🚫 Block'}</button>
+            ${u.role!=='admin'?`<button class="btn btn-danger btn-sm" onclick="deleteUser(${u.id})">🗑</button>`:''}
+          </td>
+        </tr>`).join('')}
+      </table>
+    </div>
+  `;
+}
+function toggleBlock(id){
+  const u = state.users.find(x=>x.id===id);
+  if(u){u.blocked = !u.blocked;save();renderAdminContent();toast('✅ Updated')}
+}
+function deleteUser(id){
+  if(!confirm('Delete this user?')) return;
+  state.users = state.users.filter(u=>u.id!==id);
+  save();renderAdminContent();toast('🗑 User deleted');
+}
+function renderAdminReviews(el){
+  el.innerHTML = `
+    <h2>⭐ Reviews</h2>
+    <div class="table-wrap" style="margin-top:16px">
+      <table>
+        <tr><th>User</th><th>Product</th><th>Rating</th><th>Review</th><th>Status</th><th>Actions</th></tr>
+        ${state.reviews.length?state.reviews.map(r=>`<tr>
+          <td>${r.user}</td>
+          <td>${r.product}</td>
+          <td>${'⭐'.repeat(r.rating)}</td>
+          <td style="white-space:normal;min-width:180px">${r.text}</td>
+          <td>${r.approved?'<span class="status delivered">Approved</span>':'<span class="status pending">Pending</span>'}</td>
+          <td>
+            ${!r.approved?`<button class="btn btn-success btn-sm" onclick="approveReview(${r.id})">✅</button>`:''}
+            <button class="btn btn-danger btn-sm" onclick="deleteReview(${r.id})">🗑</button>
+          </td>
+        </tr>`).join(''):'<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:30px">No reviews</td></tr>'}
+      </table>
+    </div>
+  `;
+}
+function approveReview(id){
+  const r = state.reviews.find(x=>x.id===id);
+  if(r){r.approved = true;save();renderAdminContent();toast('✅ Approved')}
+}
+function deleteReview(id){
+  if(!confirm('Delete this review?')) return;
+  state.reviews = state.reviews.filter(r=>r.id!==id);
+  save();renderAdminContent();toast('🗑 Review deleted');
+}
+function renderAdminSettings(el){
+  const s = state.settings;
+  el.innerHTML = `
+    <h2>⚙ Website Settings</h2>
+    <form onsubmit="saveSettings(event)" style="margin-top:16px;max-width:600px">
+      <div class="form-group"><label>Logo (emoji)</label><input name="logo" value="${s.logo}" required></div>
+      <div class="form-group"><label>Website Name</label><input name="name" value="${s.name}" required></div>
+      <div class="form-group"><label>Contact Email</label><input name="email" value="${s.email}" required></div>
+      <div class="form-group"><label>Contact Phone</label><input name="phone" value="${s.phone}" required></div>
+      <div class="form-group"><label>Address</label><input name="address" value="${s.address}" required></div>
+      <h3 style="margin:20px 0 10px">Social Links</h3>
+      <div class="form-group"><label>Facebook</label><input name="fb" value="${s.fb}"></div>
+      <div class="form-group"><label>Instagram</label><input name="ig" value="${s.ig}"></div>
+      <div class="form-group"><label>Twitter</label><input name="tw" value="${s.tw}"></div>
+      <div class="form-group"><label>Telegram</label><input name="tg" value="${s.tg}"></div>
+      <button class="btn btn-primary">Save Settings</button>
+    </form>
+  `;
+}
+function saveSettings(e){
+  e.preventDefault();
+  state.settings = Object.fromEntries(new FormData(e.target));
+  save();toast('✅ Settings saved');
+}
+function renderAdminTheme(el){
+  el.innerHTML = `
+    <h2>🎨 Theme Settings</h2>
+    <div style="margin-top:16px;max-width:500px">
+      <div class="form-group">
+        <label>Mode</label>
+        <div style="display:flex;gap:10px;margin-top:6px;flex-wrap:wrap">
+          <button class="btn ${state.theme==='light'?'btn-primary':'btn-outline'}" onclick="setTheme('light')">☀ Light</button>
+          <button class="btn ${state.theme==='dark'?'btn-primary':'btn-outline'}" onclick="setTheme('dark')">🌙 Dark</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Accent Color</label>
+        <div style="display:flex;gap:10px;margin-top:6px;flex-wrap:wrap">
+          ${['#6366f1','#ec4899','#10b981','#f59e0b','#ef4444','#06b6d4'].map(c=>`<div onclick="setAccent('${c}')" style="width:44px;height:44px;background:${c};border-radius:8px;cursor:pointer;border:3px solid var(--border)"></div>`).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+function setTheme(t){state.theme=t;document.documentElement.setAttribute('data-theme',t);save();renderAdminContent();if(state.adminTab==='theme')renderAdminTheme(document.getElementById('adminContent'))}
+function setAccent(c){document.documentElement.style.setProperty('--primary',c);toast('🎨 Accent color changed')}
+
+function addNotif(msg){
+  state.notifications.unshift({id:Date.now(),msg,time:new Date().toLocaleString()});
+  if(state.notifications.length>20) state.notifications = state.notifications.slice(0,20);
+  save();updateBadges();renderNotif();
+}
+function renderNotif(){
+  const list = document.getElementById('notifList');
+  if(!list) return;
+  list.innerHTML = state.notifications.length?state.notifications.map(n=>`<div class="notif-item">${n.msg}<div class="t">${n.time}</div></div>`).join(''):'<div style="padding:20px;text-align:center;color:var(--muted)">No notifications</div>';
+}
+function toggleNotif(){
+  document.getElementById('notifPanel').classList.toggle('active');
+  renderNotif();
+}
+
+function updateBadges(){
+  const cb = document.getElementById('cartBadge');
+  const wb = document.getElementById('wishBadge');
+  const nb = document.getElementById('notifBadge');
+  const ub = document.getElementById('userBtn');
+  if(cb) cb.textContent = state.cart.reduce((s,c)=>s+c.qty,0);
+  if(wb) wb.textContent = state.wishlist.length;
+  if(nb) nb.textContent = state.notifications.length;
+  if(ub){
+    if(state.currentUser) ub.textContent = state.currentUser.name[0].toUpperCase();
+    else ub.textContent = '👤';
+  }
+}
+function toast(msg){
+  const existing = document.querySelector('.toast');
+  if(existing) existing.remove();
+  const t = document.createElement('div');
+  t.className='toast';t.textContent=msg;
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(),2500);
+}
+function subscribe(e){e.preventDefault();toast('✅ Subscribed successfully!');e.target.reset()}
+function toggleTheme(){setTheme(state.theme==='light'?'dark':'light')}
+
+document.addEventListener('click',(e)=>{
+  if(!e.target.closest('.drawer') && !e.target.closest('[onclick*="toggleCart"]') && !e.target.closest('[onclick*="toggleWishlist"]')){
+    document.getElementById('cartDrawer').classList.remove('active');
+    document.getElementById('wishDrawer').classList.remove('active');
+  }
+  if(!e.target.closest('.notif-panel') && !e.target.closest('[onclick*="toggleNotif"]')){
+    document.getElementById('notifPanel').classList.remove('active');
+  }
+});
+</script>
+</body>
+</html>
